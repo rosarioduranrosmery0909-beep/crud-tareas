@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD de Tareas</title>
+
+    <style>
+        body {
+            background: #d8ecff; /* azul pastel */
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .caja {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #a9d3ff;
+        }
+
+        input {
+            width: 180px;
+            padding: 5px;
+            border: 1px solid #99c9ff;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 3px;
+            background: #a9d3ff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .tarea {
+            background: #e5f2ff; /* azul muy claro */
+            margin-top: 8px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #bcdfff;
+        }
+
+        .btn-peq {
+            padding: 2px 6px;
+            margin-left: 5px;
+            background: #99c9ff;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CRUD de Tareas</h1>
+
+    <div class="caja">
+        <input type="text" id="texto" placeholder="Escribe una tarea">
+        <button onclick="agregar()">Agregar</button>
+
+        <div id="lista"></div>
+    </div>
+
+    <script>
+        function agregar() {
+            let texto = document.getElementById("texto").value;
+
+            if (texto === "") {
+                alert("Escribe una tarea");
+                return;
+            }
+
+            let contenedor = document.createElement("div");
+            contenedor.className = "tarea";
+
+            let check = document.createElement("input");
+            check.type = "checkbox";
+            check.onclick = function() {
+                if (check.checked) {
+                    span.style.textDecoration = "line-through";
+                } else {
+                    span.style.textDecoration = "none";
+                }
+            };
+
+            let span = document.createElement("span");
+            span.textContent = texto;
+
+            let btnEditar = document.createElement("button");
+            btnEditar.textContent = "Editar";
+            btnEditar.className = "btn-peq";
+            btnEditar.onclick = function() {
+                let nuevo = prompt("Editar tarea:", span.textContent);
+                if (nuevo !== null && nuevo.trim() !== "") {
+                    span.textContent = nuevo;
+                }
+            };
+
+            let btnEliminar = document.createElement("button");
+            btnEliminar.textContent = "Eliminar";
+            btnEliminar.className = "btn-peq";
+            btnEliminar.onclick = function() {
+                contenedor.remove();
+            };
+
+            contenedor.appendChild(check);
+            contenedor.appendChild(span);
+            contenedor.appendChild(btnEditar);
+            contenedor.appendChild(btnEliminar);
+
+            document.getElementById("lista").appendChild(contenedor);
+
+            document.getElementById("texto").value = "";
+        }
+    </script>
+
+</body>
+</html>
